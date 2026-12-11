@@ -172,6 +172,9 @@ footer .wrap{display:grid;gap:1.5rem}footer b{color:#fff}
 .L-photo .svc{border:0;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent),0 10px 30px -18px color-mix(in srgb,var(--ink) 35%,transparent)}
 .L-photo .svc i{background:var(--accent)}
 .L-photo .svc i svg{stroke:var(--acctext)}
+/* dark header for light logos */
+.hdark header{background:var(--band);color:#fff;border-color:rgba(255,255,255,.12)}
+.hdark header nav a{opacity:.85}
 /* ---- photo blocks (any layout) ---- */
 .about{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 .about figure{position:relative;margin:0}
@@ -201,7 +204,7 @@ footer .wrap{display:grid;gap:1.5rem}footer b{color:#fff}
  footer{padding-bottom:3rem}
 }
 body{font-family:"DM Sans",system-ui,sans-serif}h1,h2,h3,.num,blockquote{font-family:"DM Serif Display",Georgia,serif;font-weight:600;letter-spacing:-.01em}</style></head>
-<body class="L-photo" style="--bg:#fbfaf6;--ink:#111111;--band:#262626;--accent:#fdd314;--soft:#e1e1e1;--acctext:#14161c;--accink:#8b740b">
+<body class="hdark L-photo" style="--bg:#fbfaf6;--ink:#111111;--band:#262626;--accent:#fdd314;--soft:#e1e1e1;--acctext:#14161c;--accink:#8b740b">
 <div class="note">Free concept preview made for The Dentist @ Tupsley. Not their official website.</div>
 <header><div class="wrap"><a class="logo" href="#"><img src="https://www.thedentistattupsley.co.uk/wp-content/themes/tupsley/img/top-logo@2x.png" alt="The Dentist @ Tupsley" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#how">First visit</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
