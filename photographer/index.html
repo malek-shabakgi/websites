@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nora Vale | Landscape and Travel Photography</title>
 <meta name="description" content="Portfolio of Nora Vale, a landscape and travel photographer. Prints, commissions and workshops. Demo website.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(-
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-.demo{background:var(--gold);color:#1a1208;font-size:13px;text-align:center;padding:6px 12px;font-weight:500}
+.demo{white-space:nowrap;overflow:hidden;background:var(--gold);color:#1a1208;font-size:13px;text-align:center;padding:6px 12px;font-weight:500}
 header{position:absolute;top:31px;left:0;right:0;z-index:10}
 .nav{display:flex;justify-content:space-between;align-items:center;height:80px}
 .logo{font-family:"DM Serif Display",serif;font-size:26px;text-decoration:none}
@@ -24,12 +25,12 @@ header{position:absolute;top:31px;left:0;right:0;z-index:10}
 .links a{text-decoration:none;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#e7e2d9}
 .links a:hover{color:var(--gold)}
 .burger{display:none;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
-.hero{min-height:min(100vh,920px);position:relative;display:flex;align-items:flex-end;background:url(img/alpine-dawn.jpg) center/cover}
+.hero{min-height:min(100vh,920px);position:relative;display:flex;align-items:flex-end;background:url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=2200&q=78&auto=format&fit=crop) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,15,.3) 0%,rgba(14,14,15,.1) 40%,rgba(14,14,15,.95) 100%)}
 .hero .inner{position:relative;z-index:1;padding-bottom:90px}
 .hero small{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:13px}
-.hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(48px,9vw,120px);line-height:.95;margin:14px 0 22px}
-.hero h1 i{color:var(--gold)}
+.hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(60px,14vw,210px);line-height:.84;letter-spacing:-.03em;margin:0 0 28px}
+.hero h1 i{color:#f3cfa6}
 .hero p{max-width:520px;color:#d7d1c7;font-size:18px}
 .scroll{position:absolute;right:40px;bottom:90px;z-index:1;font-size:12px;letter-spacing:3px;text-transform:uppercase;writing-mode:vertical-rl;color:var(--muted)}
 section{padding:110px 0}
@@ -38,16 +39,17 @@ h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(36px,5vw
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .f{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font:500 14px "DM Sans",sans-serif;transition:.2s}
 .f.on,.f:hover{border-color:var(--gold);color:var(--ink)}
-.gallery{columns:3 320px;column-gap:16px}
-.ph{break-inside:avoid;margin-bottom:16px;position:relative;overflow:hidden;border-radius:6px;cursor:zoom-in;transition:opacity .3s}
-.ph img{width:100%;transition:transform .7s ease}
+.gallery{columns:3 300px;column-gap:8px}
+.ph{break-inside:avoid;margin-bottom:8px;position:relative;overflow:hidden;cursor:zoom-in;transition:opacity .3s}
+.ph img{width:100%;object-fit:cover;aspect-ratio:3/2;transition:transform .7s ease}
 .ph:hover img{transform:scale(1.04)}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:14px;opacity:0;transition:opacity .3s}
 .ph:hover figcaption{opacity:1}
 .ph figcaption span{display:block;font-size:12px;color:var(--gold);letter-spacing:1px}
-.ph.hide{display:none}
+.ph:nth-child(3n+2) img{aspect-ratio:3/4}.ph.hide{display:none}
+@media(hover:none){.ph figcaption{opacity:1}}
 .about{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
-.about .pic{aspect-ratio:4/5;background:url(img/summit-portrait.jpg) center/cover;border-radius:6px}
+.about .pic{aspect-ratio:4/5;background:url(https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000&q=72&auto=format&fit=crop) center/cover;border-radius:6px}
 .about p{color:#cfc9bf;margin-bottom:18px;font-size:17px}
 .sig{font-family:"DM Serif Display",serif;font-style:italic;font-size:30px;color:var(--gold)}
 .featured{display:flex;gap:32px;margin-top:32px;color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase;flex-wrap:wrap}
@@ -114,7 +116,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="demo">Demo website for a fictional photographer. Artwork images are placeholders. Design sample by Malek Shabakgi.</div>
+<div class="demo">Demo website. Designed by Malek Shabakgi.</div>
 <header>
  <nav class="wrap nav">
   <a href="#" class="logo">Nora Vale</a>
@@ -130,15 +132,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="hero">
  <div class="wrap inner">
-  <small>Landscape &middot; Travel &middot; Fine Art Prints</small>
-  <h1>Chasing <i>quiet</i><br>light.</h1>
+  <h1>Chasing<br><i>quiet</i> light.</h1>
   <p>Mountains at first light, still water and the long walk to get there. Available for commissions, editorial work and limited-edition prints.</p>
  </div>
- <div class="scroll">Scroll</div>
-</section>
+ </section>
 
 <section id="work">
- <div class="wrap">
+ <div class="wrap" style="width:min(1700px,100% - 24px)">
   <div class="sh">
    <h2>Selected work</h2>
    <div class="filters">
@@ -154,14 +154,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="about" style="background:var(--bg2)">
  <div class="wrap about">
-  <div class="pic reveal" role="img" aria-label="Mountain summit artwork"></div>
+  <div class="pic reveal" role="img" aria-label="Film camera on an old map"></div>
   <div class="reveal">
-   <small style="letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:13px">About</small>
-   <h2 style="margin:12px 0 24px">Ten years, forty countries, one camera bag.</h2>
+   <h2 style="margin:12px 0 24px">I wait for the light, then I press once.</h2>
    <p>I photograph places that ask you to slow down. Most of my work begins before sunrise, often after a long hike, waiting for a few minutes of perfect light.</p>
-   <p>I work with travel brands, magazines and private collectors, and I run small workshops for people who want to see the landscape differently.</p>
+   <p>I take commissions and private print orders, and I run small workshops for people who want to see the landscape differently.</p>
    <div class="sig">Nora</div>
-   <div class="featured"><span>Travel Monthly</span><span>Outdoor Journal</span><span>Wild Places</span></div>
   </div>
  </div>
 </section>
@@ -171,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="sh"><h2>Prints and commissions</h2><p style="color:var(--muted);max-width:420px">Museum-quality prints on archival paper, signed and numbered.</p></div>
   <div class="pk">
    <div class="card reveal"><h3>Small Print</h3><div class="price">$120 <small>/ 30 x 40 cm</small></div><ul><li>Archival cotton paper</li><li>Signed and numbered</li><li>Ships in 5 to 7 days</li></ul><button class="btn buy" data-size="small">Buy a print</button></div>
-   <div class="card best reveal"><h3>Gallery Print</h3><div class="price">$340 <small>/ 60 x 90 cm</small></div><ul><li>Framed in natural oak</li><li>Edition of 25</li><li>Certificate of authenticity</li><li>Free shipping</li></ul><button class="btn solid buy" data-size="gallery">Buy now &middot; Most popular</button></div>
+   <div class="card best reveal"><h3>Gallery Print</h3><div class="price">$340 <small>/ 60 x 90 cm</small></div><ul><li>Framed in natural oak</li><li>Edition of 25</li><li>Certificate of authenticity</li><li>Free shipping</li></ul><button class="btn solid buy" data-size="gallery">Buy a gallery print</button></div>
    <div class="card reveal"><h3>Commission</h3><div class="price">From $900 <small>/ project</small></div><ul><li>Brand and editorial shoots</li><li>Location scouting</li><li>Full usage licence</li></ul><a href="#contact" class="btn">Start a project</a></div>
   </div>
  </div>
@@ -197,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<footer><div class="wrap"><span>Nora Vale is a fictional photographer. All images are original generated artwork.</span><span>Demo website designed by Malek Shabakgi</span></div></footer>
+<footer><div class="wrap"><span>Nora Vale is a fictional photographer. Placeholder photos from Unsplash.</span><span>Demo website designed by Malek Shabakgi</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
  <button class="x" aria-label="Close">&times;</button>
@@ -249,18 +247,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <script>
-const P=[["alpine-dawn","Alpine Dawn","Dolomites","mountain"],["still-lake","Still Lake","Lake District","water"],["summit-portrait","Above the Clouds","Swiss Alps","mountain"],
-["northern-lights","Northern Lights","Lofoten","night"],["desert-dunes","Desert Morning","Wadi Rum","mountain"],["misty-forest","Misty Forest","Black Forest","mountain"],
-["coast-sunset","Coast at Dusk","Big Sur","water"],["city-dusk","City at Dusk","Night series","night"]];
+const P=[["1506905925346-21bda4d32df4", "Above the Clouds", "First light over the valley", "mountain"], ["1501785888041-af3ef285b470", "Green Water", "Morning on the lake", "water"], ["1531366936337-7c912a4589a7", "Northern Lights", "Winter night", "night"], ["1441974231531-c6227db76b6e", "Forest Path", "Late afternoon", "mountain"], ["1493246507139-91e8fad9978e", "Red Peaks", "Still water at dawn", "water"], ["1519681393784-d120267933ba", "Milky Way", "Clear sky over snow", "night"], ["1500530855697-b586d89ba3ee", "Desert Road", "Canyon after noon", "mountain"], ["1507525428034-b723cf961d3e", "Low Tide", "Empty beach at sunrise", "water"], ["1470071459604-3b5ec3a7fe05", "Moving Fog", "Green hills", "mountain"]];
+const U=(f,w)=>`https://images.unsplash.com/photo-${f}?w=${w}&q=74&auto=format&fit=crop`;
 const g=document.getElementById('g');
-g.innerHTML=P.map(([f,t,l,c],i)=>`<figure class="ph reveal" data-c="${c}" data-i="${i}"><img src="img/${f}.jpg" alt="${t}, ${l}" loading="lazy"><figcaption>${t}<span>${l}</span></figcaption></figure>`).join('');
+g.innerHTML=P.map(([f,t,l,c],i)=>`<figure class="ph reveal" data-c="${c}" data-i="${i}"><img src="${U(f,900)}" alt="${t}, ${l}" loading="lazy"><figcaption>${t}<span>${l}</span></figcaption></figure>`).join('');
 document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.ph').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f));
 });
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let cur=0;
 const vis=()=>[...document.querySelectorAll('.ph:not(.hide)')].map(p=>+p.dataset.i);
-function show(i){cur=i;const[f,t,l]=P[i];lbi.src=`img/${f}.jpg`;lbi.alt=t;lbc.textContent=`${t} — ${l}`;lb.classList.add('open')}
+function show(i){cur=i;const[f,t,l]=P[i];lbi.src=U(f,1800);lbi.alt=t;lbc.textContent=`${t}, ${l.toLowerCase()}`;lb.classList.add('open')}
 function step(d){const v=vis();show(v[(v.indexOf(cur)+d+v.length)%v.length])}
 g.addEventListener('click',e=>{const p=e.target.closest('.ph');if(p)show(+p.dataset.i)});
 lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
@@ -275,7 +272,7 @@ $('cophoto').innerHTML=P.map(([f,t,l],i)=>`<option value="${i}">${t} (${l})</opt
 function money(n){return '$'+n.toFixed(2)}
 function totals(){const s=$('cosize').value,q=+$('coqty').value,sub=PRICE[s]*q,ship=s==='gallery'?0:15;
  $('cosub').textContent=money(sub);$('coship').textContent=ship?money(ship):'Free';$('cotot').textContent=money(sub+ship);
- const[f,t]=P[+$('cophoto').value];$('coimg').src=`img/${f}.jpg`;$('coimg').alt=t;$('paybtn').textContent='Pay '+money(sub+ship);return sub+ship}
+ const[f,t]=P[+$('cophoto').value];$('coimg').src=U(f,700);$('coimg').alt=t;$('paybtn').textContent='Pay '+money(sub+ship);return sub+ship}
 ['cophoto','cosize','coqty'].forEach(id=>$(id).addEventListener('change',totals));
 function openCo(size,photo){$('cosize').value=size;if(photo!=null)$('cophoto').value=photo;totals();
  $('payf').style.display='';$('sum').style.display='';$('codone').style.display='none';$('cerr').textContent='';co.classList.add('open');document.body.style.overflow='hidden'}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember &amp; Oak | Barbershop and Grooming</title>
 <meta name="description" content="Ember & Oak is a modern barbershop for precise cuts, beard sculpting and hot towel shaves. Book online in under a minute. Demo website.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,22 +35,22 @@ header{position:sticky;top:0;z-index:30;background:rgba(15,15,16,.82);backdrop-f
 .btn.ghost:hover{border-color:var(--muted);background:rgba(255,255,255,.03)}
 .burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
 /* hero */
-.hero{position:relative;padding:88px 0 72px;background:url(img/hero.jpg) center/cover;overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--brass);font-weight:700}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--brass)}
-h1{font-size:clamp(48px,7.4vw,104px);line-height:.95;letter-spacing:-2.5px;margin:22px 0 24px;font-weight:800}
-h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--muted);letter-spacing:-1px}
-.lead{font-size:18px;color:#c9c2b7;max-width:520px;margin-bottom:34px}
+.hero{position:relative;min-height:min(88svh,880px);display:flex;align-items:flex-end;padding:0 0 clamp(36px,6vw,72px);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,16,.25),rgba(15,15,16,.35) 45%,#0f0f10)}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(42px,10.5vw,150px);line-height:.88;letter-spacing:-.045em;margin-bottom:30px;font-weight:800}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#e4c48f;letter-spacing:-.03em}
+.hrow{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:end}
+.lead{font-size:19px;color:#ddd6ca;max-width:36ch}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.proof{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
-.proof b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-.proof span{font-size:13px;color:var(--muted)}
-.emblem{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,rgba(201,160,99,.14),transparent 62%)}
-.emblem::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(201,160,99,.28);animation:spin 60s linear infinite}
-.emblem svg{width:62%}
-@keyframes spin{to{transform:rotate(360deg)}}
+.hero .ghost{background:rgba(15,15,16,.5);border-color:#6b6459}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+@media(min-width:800px){.shots{grid-template-columns:repeat(4,1fr)}.shots img:nth-child(even){margin-top:48px;height:calc(100% - 48px)}}
 /* marquee */
+.mbar .btn{white-space:nowrap}
+html,body{overflow-x:clip}
 .marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--panel)}
 .track{display:inline-block;padding:18px 0;animation:mq 34s linear infinite}
 .track span{font-family:"Instrument Serif",serif;font-size:30px;margin:0 26px;color:var(--muted)}
@@ -104,8 +105,6 @@ h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;col
 /* team */
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .barber{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
-.portrait{aspect-ratio:4/4.2;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2a251f,#131212 70%)}
-.portrait span{font-family:"Instrument Serif",serif;font-size:110px;color:var(--brass);opacity:.85}
 .barber .info{padding:22px 24px}
 .barber h3{font-size:20px}
 .barber p{color:var(--muted);font-size:14px}
@@ -116,16 +115,6 @@ h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;col
 .rs .n{font-family:"Instrument Serif",serif;font-size:56px;color:var(--brass);line-height:1}
 .rs h3{font-size:18px;margin:14px 0 6px}
 .rs p{color:var(--muted);font-size:14px}
-/* reviews */
-.reviews{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
-.rv{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
-.rv.feat{background:var(--brass);color:#17120b;border-color:var(--brass)}
-.rv.feat p{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.15}
-.rv p{margin-bottom:18px}
-.rv small{color:var(--muted)}
-.rv.feat small{color:#4a3a22}
-.stars{color:var(--brass);letter-spacing:3px;margin-bottom:12px}
-.rv.feat .stars{color:#17120b}
 /* faq + visit */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -151,19 +140,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 @media(max-width:960px){
  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg);padding:22px;border-bottom:1px solid var(--line)}
  .links.open{display:flex}.burger{display:block}
- .hero .grid,.bk,.two{grid-template-columns:1fr}
- .emblem{max-width:300px;margin:0 auto}
+ .bk,.two{grid-template-columns:1fr}
  .bento{grid-template-columns:1fr 1fr}
  .tile.big{grid-column:span 2;grid-row:auto}
- .team,.reviews{grid-template-columns:1fr}
- .portrait{aspect-ratio:16/8}.portrait span{font-size:80px}
+ .team{grid-template-columns:1fr}
  .ritual{grid-template-columns:1fr 1fr}
  .rs:nth-child(2){border-right:0}.rs:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .summary{position:static}
  section{padding:80px 0}
  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:space-between;align-items:center;background:rgba(24,23,22,.95);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;font-size:14px}
 }
-@media(max-width:560px){.bento{grid-template-columns:1fr}.tile.big,.tile.wide{grid-column:auto}.ritual{grid-template-columns:1fr}.rs{border-right:0;border-bottom:1px solid var(--line)}.proof{gap:24px}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.tile.big,.tile.wide{grid-column:auto}.ritual{grid-template-columns:1fr}.rs{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -187,29 +174,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 </header>
 
 <main>
-<section class="hero" style="padding-top:96px">
- <div class="wrap grid">
-  <div>
-   <span class="eyebrow">Barbershop &middot; Est. 2014</span>
-   <h1>Sharp cuts.<br><em>Quiet confidence.</em></h1>
-   <p class="lead">Precision haircuts, sculpted beards and the hot towel shave your week has been missing. Walk in tired, walk out sharp.</p>
-   <div class="ctas"><a href="#book" class="btn">Book your chair &rarr;</a><a href="#services" class="btn ghost">View services</a></div>
-   <div class="proof">
-    <div><b>4.9</b><span>average rating (sample)</span></div>
-    <div><b>12 yrs</b><span>behind the chair</span></div>
-    <div><b>45 min</b><span>never rushed</span></div>
-   </div>
-  </div>
-  <div class="emblem reveal" aria-hidden="true">
-   <svg viewBox="0 0 200 200" fill="none" stroke="#c9a063" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M58 140L128 52c6-7 16-8 22-2s5 15-2 21L66 148"/>
-    <path d="M66 148l-14 14c-4 4-10 4-13 0s-3-9 1-13l18-9"/>
-    <path d="M118 66l18 18" opacity=".6"/>
-    <circle cx="60" cy="60" r="16"/><circle cx="60" cy="102" r="16"/>
-    <path d="M73 70l52 22M73 92l52-22"/>
-    <path d="M150 128h22M150 138h22M150 148h22M150 158h22" opacity=".5"/>
-   </svg>
-  </div>
+<section class="hero">
+ <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2000&q=75&auto=format&fit=crop" alt="Barbershop with leather chairs and brick walls" fetchpriority="high">
+ <div class="wrap">
+  <h1>Sharp cuts.<br><em>Quiet confidence.</em></h1>
+  <div class="hrow"><p class="lead">Precise haircuts, sculpted beards and a proper hot towel shave.</p>
+  <div class="ctas"><a href="#book" class="btn">Book your chair</a><a href="#services" class="btn ghost">See prices</a></div></div>
  </div>
 </section>
 
@@ -285,12 +255,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="sh"><h2>Regulars <em>say it best.</em></h2><p class="sub">Sample reviews for this demo website.</p></div>
-  <div class="reviews">
-   <div class="rv feat reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Best fade I have had in years, and the hot towel shave is worth the trip on its own."</p><small>Sample client &middot; Full Ritual</small></div>
-   <div class="rv reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Booked online in a minute, in and out on time. They remembered how I like it."</p><small>Sample client &middot; Classic Cut</small></div>
-   <div class="rv reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Took my son for his first proper haircut. Patient, friendly, great result."</p><small>Sample client &middot; Father &amp; Son</small></div>
-  </div>
+  <div class="sh"><h2>Inside <em>the shop.</em></h2></div>
+  <div class="shots"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=72&auto=format&fit=crop" alt="Barber cutting hair with scissors"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=72&auto=format&fit=crop" alt="Clippers, scissors and comb on a leather mat"><img loading="lazy" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=700&q=72&auto=format&fit=crop" alt="Vintage leather barber chair"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=72&auto=format&fit=crop" alt="Client getting a beard trim"></div>
  </div>
 </section>
 
@@ -320,10 +286,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 
 <section class="final">
  <div class="wrap">
-  <span class="eyebrow" style="justify-content:center">Your chair is waiting</span>
-  <h2 style="margin-top:18px">Look sharp <em>this week.</em></h2>
-  <p class="sub">Most weekend slots go by Thursday. Grab yours now.</p>
-  <a href="#book" class="btn">Book your chair &rarr;</a>
+    <h2>Look sharp <em>this week.</em></h2>
+  <p class="sub">Pick a time that suits you and we will keep the chair ready.</p>
+  <a href="#book" class="btn">Book your chair</a>
  </div>
 </section>
 </main>
@@ -331,7 +296,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);
 <footer>
  <div class="wrap foot">
   <span class="serif" style="font-size:24px;color:var(--bone)">Ember &amp; Oak</span>
-  <span>Ember &amp; Oak is a fictional barbershop. Demo website designed by Malek Shabakgi.</span>
+  <span>Ember &amp; Oak is a fictional barbershop. Demo website designed by Malek Shabakgi. Photos from Unsplash.</span>
  </div>
 </footer>
 
@@ -342,7 +307,7 @@ const SVC=[["Classic Cut",38,45],["Skin Fade",42,50],["Beard Sculpt",28,30],["Ho
 const BAR=[["Any barber","Fastest availability"],["Leo Marsh","Fades and textures"],["Sami Haddad","Beards and shaves"],["Theo Grant","Classic scissor cuts"]];
 const $=id=>document.getElementById(id);
 $('track').innerHTML=Array(2).fill(SVC.map(s=>`<span>${s[0]}</span><i>&#10022;</i>`).join('')).join('');
-$('team').innerHTML=BAR.slice(1).map(([n,r],i)=>`<article class="barber reveal"><div class="portrait"><span>${n.split(' ').map(w=>w[0]).join('')}</span></div><div class="info"><h3>${n}</h3><p>${r} &middot; ${[9,7,12][i]} years</p></div></article>`).join('');
+$('team').innerHTML=BAR.slice(1).map(([n,r],i)=>`<article class="barber reveal"><div class="info"><h3>${n}</h3><p>${r} &middot; ${[9,7,12][i]} years</p></div></article>`).join('');
 // hours with today highlighted
 const H=[["Sunday","10:00 to 16:00"],["Monday","Closed"],["Tuesday","10:00 to 20:00"],["Wednesday","10:00 to 20:00"],["Thursday","10:00 to 21:00"],["Friday","09:00 to 21:00"],["Saturday","09:00 to 18:00"]];
 const td=new Date().getDay();
